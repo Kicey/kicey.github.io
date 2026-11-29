@@ -15,6 +15,10 @@ npm ci
 npm start
 ```
 
+Use `npm start -- --locale zh-Hans` to preview the Simplified Chinese site.
+The production build generates both locales: English at `/` and Simplified
+Chinese at `/zh-Hans/`.
+
 `npm run typecheck` checks the TypeScript config and pages. `npm run build`
 generates and checks the static site in `build/`, and `npm run serve` previews
 that output locally. The GitHub Pages workflow runs the checks and publishes
@@ -22,11 +26,17 @@ that output locally. The GitHub Pages workflow runs the checks and publishes
 
 ## Writing
 
-- Put dated posts in `blog/` (`blog/zh/` for Chinese posts). Add a `date` in
+- Put dated posts in `blog/`. Add a `date` in
   front matter and use `{/* truncate */}` to end the blog-list excerpt.
+- Put Simplified Chinese translations in
+  `i18n/zh-Hans/docusaurus-plugin-content-blog/`. Match the original post's
+  relative filename, date, and any explicit `slug` so the language switcher
+  links to the same post. When no translation exists, the original appears in
+  the Chinese locale.
 - Put other notes in `docs/`. Keep images near the Markdown that refers to them
   and use relative links. The sidebar is generated from `docs/` by `sidebars.ts`.
-  Site-wide images go in `static/img/`.
+  Site-wide images go in `static/img/`. Translations can reuse colocated blog
+  images with `@site/blog/images/...`.
 - Write inline LaTeX as `$...$` and put display equations between `$$`
   delimiters on their own lines. Docusaurus renders both with KaTeX at build
   time.

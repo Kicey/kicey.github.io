@@ -10,13 +10,16 @@ const math = {
 
 const config: Config = {
   title: "kicey's blog",
-  tagline: 'Practical notes about computer science, Linux, programming languages, virtualization, and systems engineering.',
   favicon: 'img/logo.svg',
   future: {
     v4: true,
   },
   url: 'https://github.kicey.site',
   baseUrl: '/',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'zh-Hans'],
+  },
   organizationName: 'Kicey',
   projectName: 'kicey.github.io',
   trailingSlash: true,
@@ -55,6 +58,7 @@ const config: Config = {
       items: [
         {type: 'docSidebar', sidebarId: 'docsSidebar', label: 'Docs', position: 'left'},
         {to: '/blog/', label: 'Blog', position: 'left'},
+        {type: 'localeDropdown', position: 'right'},
       ],
     },
   } satisfies Preset.ThemeConfig,

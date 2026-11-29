@@ -45,7 +45,7 @@ WantedBy=multi-user.target
 ## 使用 tun2socks 代理时
 
 如果主机通过 tun2socks 转发 Codex 流量，将 `[Unit]` 中的 `Wants=` 和 `After=` 两行替换为以下配置。`Requires=` 会一并启动代理服务，`After=` 让 Codex 在代理服务之后启动。tun2socks 服务本身已配置为等待网络就绪。
-[tun2socks 配置指南](../tun2socks_as_service.md)
+[tun2socks 配置指南](tun2socks_as_service.md)
 
 ```ini
 Requires=tun2socks.service

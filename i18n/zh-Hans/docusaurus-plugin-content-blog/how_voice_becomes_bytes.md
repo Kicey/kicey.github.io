@@ -1,6 +1,6 @@
 ---
 date: 2026-11-22
-slug: 语音如何变成一串数字
+slug: how-voice-becomes-bytes
 description: 从头推导奈奎斯特采样条件和量化噪声公式，再跟踪一个语音样本，看看它最终会以哪些字节存储。
 ---
 

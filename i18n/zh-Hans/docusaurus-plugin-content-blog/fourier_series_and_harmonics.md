@@ -1,6 +1,6 @@
 ---
 date: 2026-11-24
-slug: 傅里叶级数与谐波
+slug: fourier-series-and-harmonics
 description: 从一个周期能容纳多少整圈振荡出发，理解为什么谐波出现在基频的整数倍处，以及怎样求出各项的傅里叶系数。
 ---
 

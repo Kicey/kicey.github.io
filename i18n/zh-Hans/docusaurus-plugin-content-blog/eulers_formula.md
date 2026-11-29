@@ -1,6 +1,6 @@
 ---
 date: 2026-11-25
-slug: 欧拉公式
+slug: eulers-formula
 description: 从单位圆上的旋转理解欧拉公式，再看傅里叶级数中方向相反的两项怎样合成一个余弦波。
 ---
 
