@@ -20,7 +20,10 @@ $$
 
 For $f_s=16{,}000\,\mathrm{Hz}$, the ADC takes a reading every $62.5\,\mu\mathrm{s}$ per channel. The open circles in the diagram are those readings. Their times are discrete, but their heights need not land on any of the horizontal levels. The filled circles show what the rounding stage does later.
 
-![A blue voltage curve with open circles at eight equally spaced sampling instants. Filled circles at those same times show the amplitudes rounded to the nearest horizontal level.](pathname:///img/voice-sampling.drawio.svg)
+<img
+  src={require('!!file-loader?name=assets/images/[name]-[contenthash].[ext]!./how_voice_becomes_bytes.assets/voice-sampling.drawio.svg').default}
+  alt="A blue voltage curve with open circles at eight equally spaced sampling instants. Filled circles at those same times show the amplitudes rounded to the nearest horizontal level."
+/>
 
 ### Why the sampled spectrum repeats {/* #sampling-clock-harmonics */}
 

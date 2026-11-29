@@ -169,7 +169,7 @@ For developers using Docker, you'll want to enable your containers to access the
 
    You should see the output of `nvidia-smi` from inside the Docker container, indicating successful GPU access.
 
-   ![image-20250629113600207](images/install_nvidia_driver_for_5060ti_on_ubuntu/image-20250629113600207.png)
+   ![image-20250629113600207](./install_nvidia_driver_for_5060ti_on_ubuntu.assets/image-20250629113600207.png)
 
 ------
 

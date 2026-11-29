@@ -76,7 +76,7 @@ description: 一篇完整的 Proxmox GPU 直通实战记录，覆盖 BIOS 设置
 
 重启进入 BIOS（一般开机按 `Delete`），切换到 Advanced Mode。
 
-![img01_msi_bios_advanced_entry](@site/blog/images/proxmox_vm_gpu_passthrough/2026-04-06T10:50:01.783Z-image.png)
+![img01_msi_bios_advanced_entry](@site/blog/proxmox_vm_gpu_passthrough.assets/2026-04-06T10:50:01.783Z-image.png)
 
 ### 步骤 2：进入 AMD CBS
 
@@ -84,7 +84,7 @@ description: 一篇完整的 Proxmox GPU 直通实战记录，覆盖 BIOS 设置
 
 - `OC` -> `Advanced CPU Configuration` -> `AMD CBS`
 
-![img02_oc_menu_navigation](@site/blog/images/proxmox_vm_gpu_passthrough/2026-04-06T10:50:45.146Z-image.png)
+![img02_oc_menu_navigation](@site/blog/proxmox_vm_gpu_passthrough.assets/2026-04-06T10:50:45.146Z-image.png)
 
 ### 步骤 3：开启虚拟化相关选项
 
@@ -95,7 +95,7 @@ description: 一篇完整的 Proxmox GPU 直通实战记录，覆盖 BIOS 设置
 
 建议显式设为 `Enabled`，不要依赖 `Auto`。
 
-![img03_amd_cbs_cpu_options](@site/blog/images/proxmox_vm_gpu_passthrough/2026-04-06T10:52:07.465Z-image.png)
+![img03_amd_cbs_cpu_options](@site/blog/proxmox_vm_gpu_passthrough.assets/2026-04-06T10:52:07.465Z-image.png)
 
 ### 步骤 4：配置两个 DMA Protection 选项
 
@@ -116,8 +116,8 @@ description: 一篇完整的 Proxmox GPU 直通实战记录，覆盖 BIOS 设置
 
 若没有特殊需求，`PCIe ARI Support` 可以保持 `Auto`。
 
-![img04_amd_cbs_advanced_options.1](@site/blog/images/proxmox_vm_gpu_passthrough/2026-04-06T10:56:01.980Z-image.png)
-![img04_amd_cbs_advanced_options.2](@site/blog/images/proxmox_vm_gpu_passthrough/2026-04-06T10:52:50.040Z-image.png)
+![img04_amd_cbs_advanced_options.1](@site/blog/proxmox_vm_gpu_passthrough.assets/2026-04-06T10:56:01.980Z-image.png)
+![img04_amd_cbs_advanced_options.2](@site/blog/proxmox_vm_gpu_passthrough.assets/2026-04-06T10:52:50.040Z-image.png)
 
 ### 步骤 5：确认 UEFI 启动
 
@@ -125,7 +125,7 @@ description: 一篇完整的 Proxmox GPU 直通实战记录，覆盖 BIOS 设置
 
 - `Boot mode select` 为 `UEFI`
 
-![img05_boot_mode_uefi](@site/blog/images/proxmox_vm_gpu_passthrough/2026-04-06T10:48:52.865Z-image.png)
+![img05_boot_mode_uefi](@site/blog/proxmox_vm_gpu_passthrough.assets/2026-04-06T10:48:52.865Z-image.png)
 
 保存并重启（`F10`）。
 

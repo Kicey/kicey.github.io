@@ -27,7 +27,7 @@
 
 32 位虚拟机的 Mark Word 如下：
 
-![image-6](images/java%20hotspot%20%E5%A4%84%E7%90%86%E5%AF%B9%E8%B1%A1/image-6.png)
+![image-6](./java%20hotspot%20%E5%A4%84%E7%90%86%E5%AF%B9%E8%B1%A1.assets/image-6.png)
 
 #### 类型指针
 
@@ -47,12 +47,12 @@
 
 ### 通过句柄访问
 
-![image-7](images/java%20hotspot%20%E5%A4%84%E7%90%86%E5%AF%B9%E8%B1%A1/image-7.png)
+![image-7](./java%20hotspot%20%E5%A4%84%E7%90%86%E5%AF%B9%E8%B1%A1.assets/image-7.png)
 
 优势是在对象移动之后，只需要修改句柄的指向的地址即可。
 
 ### 直接访问
 
-![image-8](images/java%20hotspot%20%E5%A4%84%E7%90%86%E5%AF%B9%E8%B1%A1/image-8.png)
+![image-8](./java%20hotspot%20%E5%A4%84%E7%90%86%E5%AF%B9%E8%B1%A1.assets/image-8.png)
 
 优势是访问更快。

@@ -16,7 +16,7 @@
 
 一个 .class 文件在 Jvm 中的生命周期大致如下（解析不一定在初始化之前，也可能在初始化之后开始）。
 
-![image-1](images/java%20%E7%B1%BB%E5%8A%A0%E8%BD%BD%E8%BF%87%E7%A8%8B/image-1.png)
+![image-1](./java%20%E7%B1%BB%E5%8A%A0%E8%BD%BD%E8%BF%87%E7%A8%8B.assets/image-1.png)
 
 ### 类加载的 6 个时机
 

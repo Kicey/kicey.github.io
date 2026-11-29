@@ -1,1 +1,1 @@
-![image-20240302192813715](images/Stracture/image-20240302192813715.png)
+![image-20240302192813715](./Stracture.assets/image-20240302192813715.png)

@@ -36,7 +36,10 @@ x(t)=\cos(2\pi f_0t)+\tfrac12\cos(2\pi\cdot 3f_0t),
 \qquad f_0=1\,\mathrm{Hz}.
 $$
 
-![A one-second waveform on the left and its one-sided spectrum on the right. The spectrum has a stem of height 1 at 1 Hz and a stem of height 0.5 at 3 Hz.](pathname:///img/voice-signal-spectrum.drawio.svg)
+<img
+  src={require('!!file-loader?name=assets/images/[name]-[contenthash].[ext]!./fourier_series_and_harmonics.assets/voice-signal-spectrum.drawio.svg').default}
+  alt="A one-second waveform on the left and its one-sided spectrum on the right. The spectrum has a stem of height 1 at 1 Hz and a stem of height 0.5 at 3 Hz."
+/>
 
 The result isn't a single sinusoid, but it still repeats every second. Its first harmonic has amplitude 1 and its third harmonic has amplitude 0.5. There is no second harmonic and no DC offset. The plot on the right shows the amplitude of each cosine, not the height of the waveform at any particular time.
 

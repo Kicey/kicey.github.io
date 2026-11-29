@@ -32,7 +32,7 @@ es 中的数据表示比 Json 多（比如 Json 没有表示日期的特定的�
 
 分片包含主分片和分片副本，在 es 集群中保存（多个节点），es 集群的健康状态如下：
 
-![image](images/elastic%20search%20%E9%80%BB%E8%BE%91%E7%BB%93%E6%9E%84/image.png)
+![image](./elastic%20search%20%E9%80%BB%E8%BE%91%E7%BB%93%E6%9E%84.assets/image.png)
 
 #### 翻译一下
 

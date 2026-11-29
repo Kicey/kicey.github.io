@@ -1,6 +1,6 @@
 一个 jvm 中的内存分布大致如下：
 
-![image-5](images/java%20%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84/image-5.png)
+![image-5](./java%20%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80.assets/image-5.png)
 
 ## 程序计数器
 

@@ -33,10 +33,11 @@ that output locally. The GitHub Pages workflow runs the checks and publishes
   relative filename, date, and any explicit `slug` so the language switcher
   links to the same post. When no translation exists, the original appears in
   the Chinese locale.
-- Put other notes in `docs/`. Keep images near the Markdown that refers to them
-  and use relative links. The sidebar is generated from `docs/` by `sidebars.ts`.
-  Site-wide images go in `static/img/`. Translations can reuse colocated blog
-  images with `@site/blog/images/...`.
+- Put other notes in `docs/`. The sidebar is generated from `docs/` by `sidebars.ts`.
+- Keep a post or doc's assets in a sibling `<filename>.assets/` folder. For
+  example, `my-post.md` can link to `./my-post.assets/diagram.svg`. A translation
+  can reuse the original with `@site/blog/my-post.assets/diagram.svg` (or the
+  equivalent path under `@site/docs/`). Keep site-wide images in `static/img/`.
 - Write inline LaTeX as `$...$` and put display equations between `$$`
   delimiters on their own lines. Docusaurus renders both with KaTeX at build
   time. Select and copy a rendered equation to get its LaTeX source when

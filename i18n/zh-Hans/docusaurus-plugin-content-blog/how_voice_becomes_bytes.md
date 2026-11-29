@@ -20,7 +20,10 @@ $$
 
 当 $f_s=16{,}000\,\mathrm{Hz}$ 时，模数转换器（ADC）每隔 $62.5\,\mu\mathrm{s}$ 对每个声道测量一次。图中的空心圆就是测量结果。测量时刻是离散的，但测得的幅度不一定落在任何一条水平线上。实心圆则是随后舍入得到的结果。
 
-![蓝色曲线表示连续电压，空心圆表示八个等间隔时刻测得的幅度，实心圆表示同一时刻舍入到最近水平刻度的幅度。](pathname:///img/voice-sampling.drawio.svg)
+<img
+  src={require('!!file-loader?name=assets/images/[name]-[contenthash].[ext]!@site/blog/how_voice_becomes_bytes.assets/voice-sampling.drawio.svg').default}
+  alt="蓝色曲线表示连续电压，空心圆表示八个等间隔时刻测得的幅度，实心圆表示同一时刻舍入到最近水平刻度的幅度。"
+/>
 
 ### 为什么采样后的频谱会重复？ {/* #sampling-clock-harmonics */}
 

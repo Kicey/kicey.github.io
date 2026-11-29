@@ -36,7 +36,10 @@ x(t)=\cos(2\pi f_0t)+\tfrac12\cos(2\pi\cdot 3f_0t),
 \qquad f_0=1\,\mathrm{Hz}.
 $$
 
-![左图是一秒钟的波形。右图的单边频谱在 1 Hz 处有一条高度为 1 的谱线，在 3 Hz 处有一条高度为 0.5 的谱线。](pathname:///img/voice-signal-spectrum.drawio.svg)
+<img
+  src={require('!!file-loader?name=assets/images/[name]-[contenthash].[ext]!@site/blog/fourier_series_and_harmonics.assets/voice-signal-spectrum.drawio.svg').default}
+  alt="左图是一秒钟的波形。右图的单边频谱在 1 Hz 处有一条高度为 1 的谱线，在 3 Hz 处有一条高度为 0.5 的谱线。"
+/>
 
 相加后的结果不再是单个余弦波，却仍然每秒重复一次。一次谐波的幅度是 1，三次谐波的幅度是 0.5。它没有二次谐波，也没有直流偏移。右图的谱线高度表示各个余弦成分的幅度，并不是波形在某一个时刻的高度。
 

@@ -76,7 +76,7 @@ Before details, here is the expected end state:
 
 Enter BIOS (usually `Delete` at boot), then switch to Advanced Mode.
 
-![img01_msi_bios_advanced_entry](images/proxmox_vm_gpu_passthrough/2026-04-06T10:50:01.783Z-image.png)
+![img01_msi_bios_advanced_entry](./proxmox_vm_gpu_passthrough.assets/2026-04-06T10:50:01.783Z-image.png)
 
 ### Step 2: Navigate to AMD CBS
 
@@ -84,7 +84,7 @@ Go to:
 
 - `OC` -> `Advanced CPU Configuration` -> `AMD CBS`
 
-![img02_oc_menu_navigation](images/proxmox_vm_gpu_passthrough/2026-04-06T10:50:45.146Z-image.png)
+![img02_oc_menu_navigation](./proxmox_vm_gpu_passthrough.assets/2026-04-06T10:50:45.146Z-image.png)
 
 ### Step 3: Enable Virtualization Features
 
@@ -101,7 +101,7 @@ Under the hood:
 - `IOMMU` enables DMA remapping, which is the foundation for safe PCIe passthrough.
 - If either is missing, VFIO can load but device assignment will typically fail or be unstable.
 
-![img03_amd_cbs_cpu_options](images/proxmox_vm_gpu_passthrough/2026-04-06T10:52:07.465Z-image.png)
+![img03_amd_cbs_cpu_options](./proxmox_vm_gpu_passthrough.assets/2026-04-06T10:52:07.465Z-image.png)
 
 ### Step 4: Configure the Two DMA Protection Options
 
@@ -122,8 +122,8 @@ An additional, optional Ryzen server stability tweak is:
 
 `PCIe ARI Support` can remain `Auto` unless you have a specific need.
 
-![img04_amd_cbs_advanced_options.1](images/proxmox_vm_gpu_passthrough/2026-04-06T10:56:01.980Z-image.png)
-![img04_amd_cbs_advanced_options.2](images/proxmox_vm_gpu_passthrough/2026-04-06T10:52:50.040Z-image.png)
+![img04_amd_cbs_advanced_options.1](./proxmox_vm_gpu_passthrough.assets/2026-04-06T10:56:01.980Z-image.png)
+![img04_amd_cbs_advanced_options.2](./proxmox_vm_gpu_passthrough.assets/2026-04-06T10:52:50.040Z-image.png)
 
 ### Step 5: Confirm Boot Mode
 
@@ -131,7 +131,7 @@ In `Settings` -> `Boot`, confirm UEFI boot mode.
 
 - `Boot mode select` should be `UEFI`
 
-![img05_boot_mode_uefi](images/proxmox_vm_gpu_passthrough/2026-04-06T10:48:52.865Z-image.png)
+![img05_boot_mode_uefi](./proxmox_vm_gpu_passthrough.assets/2026-04-06T10:48:52.865Z-image.png)
 
 Save and reboot (`F10`).
 
