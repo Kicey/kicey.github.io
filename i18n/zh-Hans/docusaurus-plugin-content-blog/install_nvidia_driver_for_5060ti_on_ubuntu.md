@@ -170,7 +170,7 @@ Build cuda_12.9.r12.9/compiler.36037853_0
 
    你应该能看到容器内 `nvidia-smi` 的输出，说明 GPU 可用。
 
-   ![image-20250629113600207](@site/blog/install_nvidia_driver_for_5060ti_on_ubuntu.assets/image-20250629113600207.png)
+   ![image-20250629113600207](../../../blog/install_nvidia_driver_for_5060ti_on_ubuntu.assets/image-20250629113600207.png)
 
 ------
 

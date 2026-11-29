@@ -99,7 +99,7 @@ MVVC 维护一个 ReadView 结构，主要包含当前为提交事务列表（�
 - max_trx_id，创建事务时的未提交的最大事务
 - creator_trx_id，创建当前 ReadView 的事务
 
-![img](https://blog.kicey.site/content/images/2022/09/image-36.png)
+![Read View 的四个字段：creator_trx_id、m_ids、min_trx_id 和 max_trx_id](./mysql%20%E4%B8%80%E8%87%B4%E6%80%A7.assets/read-view-fields.png)
 
 另外，需要知道每个记录有两个隐藏的字段（保存在聚簇索引记录中）（trx_id，和 roll_pointer），分别是最后一个改动此记录的事务和上一个改动此记录的事务。
 
