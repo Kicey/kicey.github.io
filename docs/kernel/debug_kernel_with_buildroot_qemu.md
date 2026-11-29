@@ -31,25 +31,25 @@ buildroot 根目录下使用 `make menuconfig` 命令打开 buildroot 配置面�
 
 >可以使用 `make help` 查看所有选项，需要注意的是 `make help` 并不是 make 本身的功能，这是一种规约，使用 help 作为一个 make 的 target，用于说明当前项目 make 使用的帮助文档。
 
-![image-20240630170213875](images/debug_kernel_with_buildroot_qemu/image-20240630170213875.png)
+![image-20240630170213875](./debug_kernel_with_buildroot_qemu.assets/image-20240630170213875.png)
 
 修改 Kernel -> Kernel version，至源码当前的版本，注意配置界面的左上角，可以在此处看到配置界面的当前“路径”。
 
-![image-20240630165901611](images/debug_kernel_with_buildroot_qemu/image-20240630165901611.png)
+![image-20240630165901611](./debug_kernel_with_buildroot_qemu.assets/image-20240630165901611.png)
 
 修改 Toolchain -> Custom kernel headers series 至源码相同的版本，buildroot 需要提前确定头文件的版本以正确的编译根文件系统。
 
-![image-20240630165713864](images/debug_kernel_with_buildroot_qemu/image-20240630165713864.png)
+![image-20240630165713864](./debug_kernel_with_buildroot_qemu.assets/image-20240630165713864.png)
 
 ### 编译时添加符号信息
 
 在 buildroot 使用 `make linux-menuconfig` 进入目标 linux 的配置界面，进入 Kernel hacking（名副其实😀），开启 debug 配置。
 
-![image-20240630170015380](images/debug_kernel_with_buildroot_qemu/image-20240630170015380.png)
+![image-20240630170015380](./debug_kernel_with_buildroot_qemu.assets/image-20240630170015380.png)
 
 选择正确的调试信息（默认无调试信息，选择默认 DWARF 版本的调试信息即可）
 
-![image-20240630170134077](images/debug_kernel_with_buildroot_qemu/image-20240630170134077.png)
+![image-20240630170134077](./debug_kernel_with_buildroot_qemu.assets/image-20240630170134077.png)
 
 暂停浏览 Kernel hacking 中的配置，会发现该配置界面中包含了众多配置选项，包含网络，驱动，内存等等。当前我们打开最基础的 debug 开关即可。
 
@@ -63,7 +63,7 @@ buildroot 根目录下使用 `make menuconfig` 命令打开 buildroot 配置面�
 
 >图中包含了额外的 rootfs.ext4 是我个人配置时选择了 ext4 文件系统，仅调试不需要做这一步配置，流程一致。
 
-![image-20240629012016088](images/debug_kernel_with_buildroot_qemu/image-20240629012016088.png)
+![image-20240629012016088](./debug_kernel_with_buildroot_qemu.assets/image-20240629012016088.png)
 
 在 `./output/build/linux-custom` 中包含一个 `vmlinux` 文件，这是未压缩的原始内核镜像。使用 `objdump --debugging ./vmlinux` 命令验证其中包含 gdb 所需的 debug 符号信息（存在大量输出即可）。
 
@@ -83,7 +83,7 @@ VNC server running on 127.0.0.1:5900
 
 代表虚拟机启动成功，并且由于处于调试模式，暂停执行，如果在之后的 gdb 中选择继续执行，将可以看到登陆提示（如下）。
 
-![image-20240630172556096](images/debug_kernel_with_buildroot_qemu/image-20240630172556096.png)
+![image-20240630172556096](./debug_kernel_with_buildroot_qemu.assets/image-20240630172556096.png)
 
 需要注意的是，不熟悉 gdb 的开发者不易准确的判断调试命令对执行过程的影响，如果调试出现问题请回到站 qemu 窗口查看虚拟机状态，适时重启，重新开始调试。
 
@@ -105,14 +105,14 @@ VNC server running on 127.0.0.1:5900
 5. 执行 target remote localhost:1234 连接 qemu 中的 gdb server
 
 6. 使用 `l` 查看当前执行的代码行，将看到以下结果
-   ![image-20240630171727314](images/debug_kernel_with_buildroot_qemu/image-20240630171727314.png)
+   ![image-20240630171727314](./debug_kernel_with_buildroot_qemu.assets/image-20240630171727314.png)
    原因在于当前执行的代码属于 bootloader 的范畴，也就是还没有执行到 kernel 中的代码。
 
 7. 添加断点 `b start_kernel`，是虚拟机在启动 kernel 时停止，结果如下
-   ![image-20240630172002033](images/debug_kernel_with_buildroot_qemu/image-20240630172002033.png)
+   ![image-20240630172002033](./debug_kernel_with_buildroot_qemu.assets/image-20240630172002033.png)
 
 8. 使用 `continue` 执行到断点，然后使用 `l` 查看当前位置的代码，结果如下
-   ![image-20240630172232801](images/debug_kernel_with_buildroot_qemu/image-20240630172232801.png)
+   ![image-20240630172232801](./debug_kernel_with_buildroot_qemu.assets/image-20240630172232801.png)
 
 9. 查看遇到的第一个变量 `init_task` （iscsi_task 结构体的一个引用）的值，
 
@@ -158,7 +158,7 @@ VNC server running on 127.0.0.1:5900
    ```
 
    结果如下
-   ![image-20240630173139974](images/debug_kernel_with_buildroot_qemu/image-20240630173139974.png)
+   ![image-20240630173139974](./debug_kernel_with_buildroot_qemu.assets/image-20240630173139974.png)
 
 到此为止，linux kernel 的调试已经做到了，可以执行一下其他的 gdb 调试命令，比如下一步，添加断点，执行到断点，查看内存信息等。
 
@@ -200,13 +200,13 @@ VNC server running on 127.0.0.1:5900
   ```
 
 * 先在 `start_kernel` 函数处设置断点，再如手动调试时一样通过脚本启动 qemu kernel 虚拟机
-  ![image-20240630174054575](images/debug_kernel_with_buildroot_qemu/image-20240630174054575.png)
+  ![image-20240630174054575](./debug_kernel_with_buildroot_qemu.assets/image-20240630174054575.png)
   最后连接调试（点左上角的绿色箭头）
 
-  ![image-20240630174300976](images/debug_kernel_with_buildroot_qemu/image-20240630174300976.png)
+  ![image-20240630174300976](./debug_kernel_with_buildroot_qemu.assets/image-20240630174300976.png)
 
   可以看到，断点生效，变量查看生效
-  ![image-20240630174509704](images/debug_kernel_with_buildroot_qemu/image-20240630174509704.png)
+  ![image-20240630174509704](./debug_kernel_with_buildroot_qemu.assets/image-20240630174509704.png)
 
 ## 结语
 

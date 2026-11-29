@@ -1,6 +1,7 @@
 ---
 title: Topics
 description: Browse kicey's technical notes about the JVM, Java, React, Linux, kernels, databases, distributed systems, QEMU, and Scala.
+sidebar_position: 1
 ---
 
 # Topics

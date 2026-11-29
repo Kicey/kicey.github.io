@@ -1,3 +1,11 @@
+# Dependencies
+/node_modules/
+
+# Docusaurus output
+/build/
+/.docusaurus/
+/.cache-loader/
+
 # IDE settings
 .idea/
 .vscode/
@@ -7,10 +15,10 @@
 /.venv/
 __pycache__/
 
-# Generated site output
+# Local build output and exports
 /site/
-
-# Local assets and exports
 /assets/
 
 .DS_Store
+.env*.local
+npm-debug.log*

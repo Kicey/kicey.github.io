@@ -1,0 +1,14 @@
+{
+  "homepage.title": {
+    "message": "首页"
+  },
+  "homepage.tagline": {
+    "message": "关于计算机科学、Linux、编程语言、虚拟化和系统工程的实践笔记。"
+  },
+  "homepage.docs": {
+    "message": "文档"
+  },
+  "homepage.blog": {
+    "message": "博客"
+  }
+}

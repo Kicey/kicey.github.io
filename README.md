@@ -1,45 +1,44 @@
 # 个人笔记
 
-![avator](./docs/images/avator.png)
+![Avatar](./static/img/avator.png)
+
+This site uses [Docusaurus](https://docusaurus.io/).
 
 ## Local preview
 
-Install [uv](https://docs.astral.sh/uv/), then run:
+Use [Node.js 24](https://nodejs.org/). `npm ci` installs the dependencies in
+`package-lock.json`. `npm start` starts the development server at
+<http://localhost:3000/> and reloads when you edit content.
 
 ```bash
-uv sync --locked
-uv run --locked mkdocs build --strict
-uv run --locked mkdocs serve
+npm ci
+npm start
 ```
 
-- `uv sync --locked` creates or updates `.venv` from the exact versions in `uv.lock`; it does not install packages globally.
-- `uv run --locked` refuses to run if `pyproject.toml` and `uv.lock` disagree.
-- `mkdocs build --strict` writes the generated site to `site/` and treats warnings as build failures.
-- `mkdocs serve` starts the development server on <http://127.0.0.1:8000/> and rebuilds when source files change.
+Use `npm start -- --locale zh-Hans` to preview the Simplified Chinese site.
+The production build generates both locales: English at `/` and Simplified
+Chinese at `/zh-Hans/`.
 
-Write inline LaTeX as `$...$` and display equations between `$$` delimiters on
-their own lines. The [Material math setup](https://squidfunk.github.io/mkdocs-material/reference/math/)
-uses Arithmatex at build time and MathJax CommonHTML in the browser. The
-MathJax version is pinned in `mkdocs.yml` and loaded from jsDelivr.
+`npm run typecheck` checks the TypeScript config and pages. `npm run build`
+generates and checks the static site in `build/`, and `npm run serve` previews
+that output locally. The GitHub Pages workflow runs the checks and publishes
+`build/` from `main`.
 
-## Domain, Google verification, and project pages
+## Writing
 
-Configure these values in `mkdocs.yml`:
-
-- `site_url` is the canonical site address. The build uses it for page metadata,
-  the sitemap, `robots.txt`, and the custom-domain `CNAME` file.
-- `extra.google_site_verification` lists Google Search Console HTML verification
-  tokens. Each token becomes a separate meta tag; retain tokens that are still in use.
-- `extra.sitemap.extra_urls` adds pages built by other repositories to the same
-  sitemap. Use a root-relative `path`, such as `/base64-family-codec/`. An optional
-  `lastmod: "YYYY-MM-DD"` should reflect an actual content update; omit it when unknown.
-
-After building, run `uv run --locked python scripts/check_seo.py site`. This reads
-the generated output and checks its metadata, verification tags, sitemap entries,
-`robots.txt`, and `CNAME` against the configuration. It does not publish anything.
-The checker accepts `--config-file PATH` for an alternative MkDocs configuration.
-
-After deployment, add the URL-prefix property `https://github.kicey.site/` in
-Google Search Console, complete HTML-tag verification, and submit
-`https://github.kicey.site/sitemap.xml`. The SPA entries advertise their public
-URLs; their HTML remains managed by their own repositories.
+- Put dated posts in `blog/`. Add a `date` in
+  front matter and use `{/* truncate */}` to end the blog-list excerpt.
+- Put Simplified Chinese translations in
+  `i18n/zh-Hans/docusaurus-plugin-content-blog/`. Match the original post's
+  relative filename, date, and any explicit `slug` so the language switcher
+  links to the same post. When no translation exists, the original appears in
+  the Chinese locale.
+- Put other notes in `docs/`. The sidebar is generated from `docs/` by `sidebars.ts`.
+- Keep a post or doc's assets in a sibling `<filename>.assets/` folder. For
+  example, `my-post.md` can link to `./my-post.assets/diagram.svg`. A translation
+  can reuse the original with `@site/blog/my-post.assets/diagram.svg` (or the
+  equivalent path under `@site/docs/`). Keep site-wide images in `static/img/`.
+- Write inline LaTeX as `$...$` and put display equations between `$$`
+  delimiters on their own lines. Docusaurus renders both with KaTeX at build
+  time. Select and copy a rendered equation to get its LaTeX source when
+  pasting as plain text.

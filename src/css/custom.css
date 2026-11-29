@@ -1,0 +1,2 @@
+/* Bundle KaTeX with the site without changing the Classic theme's styles. */
+@import 'katex/dist/katex.min.css';
