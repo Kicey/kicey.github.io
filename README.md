@@ -39,4 +39,5 @@ that output locally. The GitHub Pages workflow runs the checks and publishes
   images with `@site/blog/images/...`.
 - Write inline LaTeX as `$...$` and put display equations between `$$`
   delimiters on their own lines. Docusaurus renders both with KaTeX at build
-  time.
+  time. Select and copy a rendered equation to get its LaTeX source when
+  pasting as plain text.

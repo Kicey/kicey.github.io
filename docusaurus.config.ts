@@ -46,6 +46,7 @@ const config: Config = {
       onBrokenMarkdownLinks: 'throw',
     },
   },
+  clientModules: ['./src/clientModules/copyTex.js'],
   presets: [
     [
       'classic',
@@ -72,8 +73,8 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
-        {type: 'docSidebar', sidebarId: 'docsSidebar', label: 'Docs', position: 'left'},
         {to: '/blog/', label: 'Blog', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'docsSidebar', label: 'Docs', position: 'left'},
         {type: 'localeDropdown', position: 'right'},
       ],
     },
