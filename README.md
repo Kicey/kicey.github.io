@@ -35,9 +35,9 @@ that output locally. The GitHub Pages workflow runs the checks and publishes
   the Chinese locale.
 - Put other notes in `docs/`. The sidebar is generated from `docs/` by `sidebars.ts`.
 - Keep a post or doc's assets in a sibling `<filename>.assets/` folder. For
-  example, `my-post.md` can link to `./my-post.assets/diagram.svg`. A translation
-  can reuse the original with `@site/blog/my-post.assets/diagram.svg` (or the
-  equivalent path under `@site/docs/`). Keep site-wide images in `static/img/`.
+  example, use `![Diagram](./my-post.assets/diagram.svg)` in `blog/my-post.md`.
+  Its Simplified Chinese translation can reuse the same image at
+  `../../../blog/my-post.assets/diagram.svg`. Keep site-wide images in `static/img/`.
 - Write inline LaTeX as `$...$` and put display equations between `$$`
   delimiters on their own lines. Docusaurus renders both with KaTeX at build
   time. Select and copy a rendered equation to get its LaTeX source when

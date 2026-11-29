@@ -60,7 +60,7 @@ https://github.com/openwrt/mt76/issues/681
 
 代码修改内容如下：
 
-![img](https://blog.kicey.site/content/images/2023/04/image.png)
+![MT7921e 内核补丁：驱动获取失败时跳转到统一的错误处理路径](./linux-wifi-miss.assets/mt7921e-kernel-patch.png)
 
 以多次重试的方式解决偶发的驱动获取失败问题（应该也是没有解决驱动获取失败的根本问题，只是以重试的方式补救，笑）
 
@@ -96,6 +96,6 @@ ubuntu 临时解决方式（重置 BIOS 只是暂时的修复）。
 
 虽然微星的官网有一个 v13 版本的 BIOS 驱动描述为 Fix Wifi lan can not work properly，不过这里的 wifi 问题不是上面讨论的问题。
 
-![img](https://blog.kicey.site/content/images/2023/01/image.png)
+![微星 7D77v13 BIOS 下载页面，更新说明提到修复 Wi-Fi 问题](./linux-wifi-miss.assets/msi-bios-v13.png)
 
 结束。

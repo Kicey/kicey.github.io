@@ -57,6 +57,8 @@ const config: Config = {
         },
         blog: {
           ...math,
+          blogSidebarCount: 'ALL',
+          blogSidebarTitle: 'All posts',
           feedOptions: {type: null},
         },
         theme: {
