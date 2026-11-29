@@ -25,6 +25,22 @@ const config: Config = {
   trailingSlash: true,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'google-site-verification',
+        content: 'DaC7Ld_kS4qO1e4AxtoweuGG-EHZ7dTyKh2B-aPQokc',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'google-site-verification',
+        content: '_lG_6xZimsGUHMTnj61DvyVq53ArF1ywp2ASlvGrgO4',
+      },
+    },
+  ],
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'throw',
