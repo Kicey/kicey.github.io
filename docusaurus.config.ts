@@ -14,7 +14,7 @@ const config: Config = {
   future: {
     v4: true,
   },
-  url: 'https://github.kicey.site',
+  url: 'https://blog.kicey.site',
   baseUrl: '/',
   i18n: {
     defaultLocale: 'en',
